@@ -73,12 +73,15 @@ or holder count, and it is not financial advice.
 
 ## Demo
 
-- Video (1–3 min): [TODO — record from `DEMO_SCRIPT.md`, upload, paste link]
-- Screenshots: [TODO — capture from the dev dashboard / installed app, 2–4 shots:
-  1) empty state with examples, 2) USDC result with flags,
-  3) wSOL result (revoked authorities), 4) explanation]
+- Video (1–3 min): https://github.com/myfufufafa/solana-token-inspector/blob/main/assets/demo-video.mp4 — 73 s, narrated screen flow (local dev harness + mock LLM fixture; screenshots + TTS narration assembled with ffmpeg, not a live screen recording — see README "Limitations"). Script: `DEMO_SCRIPT.md`.
+- Screenshots (in `assets/`, captured 28 Nov 2026 from the live dev harness with real on-chain data):
+  1) `shot-1-empty.png` — empty state with examples,
+  2) `shot-2-usdc.png` — USDC result with facts + active authorities,
+  3) `shot-3-usdc-explanation.png` — risk flags + plain-language explanation,
+  4) `shot-4-wsol.png` — wSOL result (both authorities revoked).
+- Logo: `assets/logo.png` (512 px version: `assets/logo-512.png`).
 - Try it: [TODO — Anna Marketplace link after publish]
-- Source: [TODO — public repo link, e.g. github.com/myfufufafa/solana-token-inspector]
+- Source: https://github.com/myfufufafa/solana-token-inspector
 
 ## Plan to reach 200+ Qualified MAU (honest)
 
