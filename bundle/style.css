@@ -1,0 +1,176 @@
+/* Solana Token Inspector — plain, theme-aware styling.
+   No build step, no external assets. Light by default; follows the host
+   theme via <html data-theme="dark"> and prefers-color-scheme fallback. */
+
+:root {
+  --bg: #ffffff;
+  --fg: #1a1d21;
+  --muted: #5b6470;
+  --border: #d9dee5;
+  --accent: #5b4ee6;
+  --accent-fg: #ffffff;
+  --card: #f6f7f9;
+  --good-bg: #e6f6ec;
+  --good-fg: #146c2e;
+  --high-bg: #fdecea;
+  --high-fg: #9b1c1c;
+  --info-bg: #e8f0fe;
+  --info-fg: #174ea6;
+  --code-bg: #eef0f3;
+}
+
+:root[data-theme="dark"] {
+  --bg: #14161a;
+  --fg: #e8eaed;
+  --muted: #9aa0a6;
+  --border: #3c4043;
+  --accent: #8b7ff0;
+  --accent-fg: #14161a;
+  --card: #1f2126;
+  --good-bg: #12351f;
+  --good-fg: #7ddba3;
+  --high-bg: #3d1713;
+  --high-fg: #ffb4a8;
+  --info-bg: #16294d;
+  --info-fg: #a8c7fa;
+  --code-bg: #2a2d33;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #14161a;
+    --fg: #e8eaed;
+    --muted: #9aa0a6;
+    --border: #3c4043;
+    --accent: #8b7ff0;
+    --accent-fg: #14161a;
+    --card: #1f2126;
+    --good-bg: #12351f;
+    --good-fg: #7ddba3;
+    --high-bg: #3d1713;
+    --high-fg: #ffb4a8;
+    --info-bg: #16294d;
+    --info-fg: #a8c7fa;
+    --code-bg: #2a2d33;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#root { max-width: 640px; margin: 0 auto; padding: 16px 20px 24px; }
+
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 15px; margin: 20px 0 8px; }
+.subtitle { color: var(--muted); margin: 0 0 16px; }
+
+.note {
+  background: var(--info-bg);
+  color: var(--info-fg);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.hidden { display: none; }
+
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+
+.row { display: flex; gap: 8px; }
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+  padding: 9px 16px;
+}
+
+button:disabled { opacity: 0.55; cursor: wait; }
+
+.examples { margin-top: 8px; color: var(--muted); font-size: 13px; }
+
+.chip {
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.status { color: var(--muted); min-height: 1.5em; margin: 12px 0; }
+
+#facts { margin: 0; }
+.fact {
+  display: flex;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+}
+.fact dt { flex: 0 0 130px; color: var(--muted); }
+.fact dd { margin: 0; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+
+code {
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 12.5px;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge.high { background: var(--high-bg); color: var(--high-fg); }
+.badge.good { background: var(--good-bg); color: var(--good-fg); }
+
+#flags { list-style: none; margin: 0; padding: 0; }
+.flag {
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.flag strong { display: block; margin-bottom: 2px; }
+.flag span { color: var(--muted); font-size: 13px; }
+.flag.high { background: var(--high-bg); }
+.flag.high strong { color: var(--high-fg); }
+.flag.good { background: var(--good-bg); }
+.flag.good strong { color: var(--good-fg); }
+.flag.info { background: var(--info-bg); }
+.flag.info strong { color: var(--info-fg); }
+
+.explanation {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 12px;
+  white-space: pre-wrap;
+}
+
+.fineprint { color: var(--muted); font-size: 12.5px; }
+footer { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 12px; }
+a { color: var(--accent); }

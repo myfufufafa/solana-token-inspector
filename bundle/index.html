@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solana Token Inspector</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body>
+    <main id="root">
+      <header>
+        <h1>🔍 Solana Token Inspector</h1>
+        <p class="subtitle">
+          Paste any Solana token mint address. We read the mint account
+          straight from the public Solana RPC — supply, decimals, mint &amp;
+          freeze authority — then the built-in Anna LLM explains what it
+          means in plain language.
+        </p>
+      </header>
+
+      <section id="standalone-note" class="note hidden">
+        Standalone preview — no Anna host detected. Open this app inside Anna
+        (or run <code>anna-app dev</code>) to inspect live on-chain data.
+      </section>
+
+      <form id="inspect-form">
+        <label for="mint-input">Token mint address</label>
+        <div class="row">
+          <input
+            id="mint-input"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          />
+          <button id="inspect-btn" type="submit">Inspect</button>
+        </div>
+        <div class="examples">
+          Try:
+          <button type="button" class="chip" data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+          <button type="button" class="chip" data-mint="Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB">USDT</button>
+          <button type="button" class="chip" data-mint="So11111111111111111111111111111111111111112">wSOL</button>
+          <button type="button" class="chip" data-mint="2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo">PYUSD</button>
+        </div>
+      </form>
+
+      <p id="status" class="status" aria-live="polite">Ready.</p>
+
+      <section id="results" class="hidden">
+        <h2>On-chain facts</h2>
+        <dl id="facts"></dl>
+
+        <h2>Risk flags</h2>
+        <ul id="flags"></ul>
+
+        <h2>Plain-language explanation</h2>
+        <div id="explanation" class="explanation">…</div>
+        <p id="explanation-note" class="fineprint"></p>
+
+        <p class="fineprint">
+          Source: <span id="rpc-source"></span> ·
+          <a id="explorer-link" href="#" target="_blank" rel="noopener">View on Solscan ↗</a>
+        </p>
+      </section>
+
+      <footer class="fineprint">
+        No API key. Nothing you paste is stored — lookups are not saved
+        server-side. Authorities are on-chain facts, not a verdict: a live
+        mint authority is normal for stablecoins (USDC, USDT) and a red flag
+        for a memecoin. This is not financial advice.
+      </footer>
+    </main>
+  </body>
+</html>
