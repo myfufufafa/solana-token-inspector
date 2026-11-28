@@ -124,6 +124,31 @@ dispatcher schema 0.33.0, Node v24.22.1, uv 0.13.8, Python 3.12.3.
     (not `{"success": true, "data": ...}`). `bundle/app.js` now handles
     both shapes (see comment in code).
 
+## Submit sprint (28 Nov 2026, WIB)
+
+- Re-verified with CLI 0.1.69 (was 0.1.64): `anna-app validate` PASS,
+  `validate --strict` PASS, `python3 tests/test_plugin.py` **36 passed,
+  0 failed** (live RPC: USDC supply 8,891,213,569.268522 at capture time).
+- Public repo: https://github.com/myfufufafa/solana-token-inspector
+  (commits `0ec52b3`, `b3e1a5f`).
+- Assets in `assets/`: `logo.png` / `logo-512.png`, `shot-1-empty.png`,
+  `shot-2-usdc.png`, `shot-3-usdc-explanation.png`, `shot-4-wsol.png`
+  (captured from the live dev harness via Playwright Chromium CDP —
+  `/opt/meta-chromium/chrome` refuses headless startup in this sandbox,
+  the Playwright `chromium-1255` binary works), `demo-video.mp4`
+  (72.8 s: screenshots + TTS narration per `DEMO_SCRIPT.md`, assembled
+  with ffmpeg — a screenshot slideshow, NOT a live screen recording).
+- **BLOCKED — login:** `anna-app login --host https://anna.partners`
+  issues a device code; approval must happen in a browser at
+  `https://anna.partners/anna-apps/dev/confirm?user_code=<CODE>`.
+  No Anna account exists yet. Until login + Verified Developer + review
+  are done, `anna-app publish` and the DoraHacks submission cannot proceed
+  (DoraHacks rules: only a published Marketplace app is eligible).
+- **Deadline note (found 28 Nov on the DoraHacks page):** the Founding
+  Builder qualification window was EXTENDED from 30 Nov 2026 to
+  **31 Mar 2027** — so 30 Nov is no longer a hard cliff for qualifying
+  (the DoraHacks listing itself closes 30 Nov 15:59 UTC).
+
 ## Limitations (honest)
 
 1. **Publish NOT done** — deliberately. Publishing needs `anna-app login`
